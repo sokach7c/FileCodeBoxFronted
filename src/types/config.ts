@@ -39,6 +39,7 @@ export interface ConfigState {
   notify_title: string
   notify_content: string
   open_upload: number
+  lan_share_mode: number
   upload_size: number
   allowed_file_types: string[]
   storage_path: string

@@ -191,6 +191,8 @@ export default {
       sessionDuration: 'Login Session Duration',
       sessionDurationHelp: 'Applies to new logins only. Allowed range: 1 to 365 days.',
       showAdminAddress: 'Show Admin Entry on Home Pages',
+      lanShareMode: 'LAN Share Mode',
+      lanShareModeHelp: 'Skip retrieval codes on the home page and directly list all active files and texts with upload, download, and text creation (use only in trusted networks).',
       passwordPlaceholder: 'Enter new password to change',
       passwordNote: 'Leave empty to keep current',
       keywords: 'SEO Keywords',
@@ -277,6 +279,70 @@ export default {
         mb: 'MB',
         gb: 'GB'
       }
+    }
+  },
+
+  // LAN Share Mode
+  lanShare: {
+    badge: 'LAN Share',
+    subtitle: 'Browse, download, or share files and text directly without retrieval codes',
+    tabs: {
+      file: 'Files',
+      text: 'Texts'
+    },
+    actions: {
+      uploadFile: 'Upload File',
+      addText: 'New Text',
+      refresh: 'Refresh',
+      download: 'Download',
+      preview: 'Preview',
+      viewFullText: 'View Full',
+      copyText: 'Copy',
+      copyLink: 'Copy Link',
+      delete: 'Delete',
+      loginToUpload: 'Sign in to Upload'
+    },
+    searchPlaceholder: 'Search by name, code, or text...',
+    empty: {
+      fileTitle: 'No shared files yet',
+      fileDesc: 'Click "Upload File" above to share files on your network',
+      textTitle: 'No shared texts yet',
+      textDesc: 'Click "New Text" above to quickly share notes or snippets',
+      searchTitle: 'No matching items',
+      searchDesc: 'Try another keyword or clear your search filter'
+    },
+    meta: {
+      permanent: 'Permanent',
+      expiresAt: 'Expires: {time}',
+      remainingCount: '{count} left',
+      usedCount: 'Used {count}',
+      charsCount: '{count} chars',
+      countLimitedHidden: 'This text has a retrieval count limit. Open or copy to view its content.',
+      truncatedHint: 'Truncated preview — open to read full text'
+    },
+    pagination: {
+      summary: '{total} items · Page {page} / {totalPages}',
+      prev: 'Previous',
+      next: 'Next'
+    },
+    modal: {
+      uploadTitle: 'Upload File',
+      addTextTitle: 'New Shared Text',
+      submitFile: 'Upload',
+      submitText: 'Publish Text',
+      submitting: 'Submitting...',
+      deleteTitle: 'Confirm Deletion',
+      deleteConfirm: 'Permanently delete "{name}"? It will no longer be accessible to anyone.',
+      deleteAction: 'Delete'
+    },
+    messages: {
+      loadFailed: 'Failed to load shared items',
+      uploadSuccess: 'File uploaded',
+      textSuccess: 'Text published',
+      linkCopied: 'Share link copied',
+      textCopied: 'Text copied to clipboard',
+      deleteSuccess: 'Item deleted',
+      deleteFailed: 'Failed to delete item'
     }
   },
 

@@ -191,6 +191,8 @@ export default {
       sessionDuration: '登录会话时长',
       sessionDurationHelp: '仅影响新登录，允许设置 1 至 365 天。',
       showAdminAddress: '在主页显示管理入口',
+      lanShareMode: '局域网共享模式',
+      lanShareModeHelp: '开启后首页无需输入取件码，所有未过期的文件和文本将直接展示，支持上传、下载与新增文本（请仅在受信任的网络环境启用）。',
       passwordPlaceholder: '如需修改请输入新密码',
       passwordNote: '不修改请留空',
       keywords: 'SEO 关键词',
@@ -277,7 +279,71 @@ export default {
     }
   },
 
-  // 页面标题和导航
+  // 局域网共享模式
+  lanShare: {
+    badge: '局域网共享',
+    subtitle: '无需取件码，直接浏览、下载或分享文件与文本',
+    tabs: {
+      file: '文件',
+      text: '文本'
+    },
+    actions: {
+      uploadFile: '上传文件',
+      addText: '新增文本',
+      refresh: '刷新',
+      download: '下载',
+      preview: '预览',
+      viewFullText: '查看全文',
+      copyText: '复制文本',
+      copyLink: '复制链接',
+      delete: '删除',
+      loginToUpload: '登录上传'
+    },
+    searchPlaceholder: '搜索名称、取件码或内容...',
+    empty: {
+      fileTitle: '暂无保管的文件',
+      fileDesc: '点击上方“上传文件”立即共享文件到局域网',
+      textTitle: '暂无保管的文本',
+      textDesc: '点击上方“新增文本”快速共享文本片段或链接',
+      searchTitle: '未找到匹配内容',
+      searchDesc: '请尝试更换关键词或清空搜索条件'
+    },
+    meta: {
+      permanent: '永久有效',
+      expiresAt: '到期：{time}',
+      remainingCount: '剩余 {count} 次',
+      usedCount: '已取 {count} 次',
+      charsCount: '{count} 字符',
+      countLimitedHidden: '该文本设置了取件次数限制，点击“查看全文”或“复制文本”后读取内容',
+      truncatedHint: '内容已截断，点击查看全文'
+    },
+    pagination: {
+      summary: '共 {total} 项 · 第 {page} / {totalPages} 页',
+      prev: '上一页',
+      next: '下一页'
+    },
+    modal: {
+      uploadTitle: '上传文件到共享区',
+      addTextTitle: '新增共享文本',
+      submitFile: '开始上传',
+      submitText: '发布文本',
+      submitting: '提交中...',
+      deleteTitle: '确认删除',
+      deleteConfirm: '确定要永久删除 “{name}” 吗？删除后局域网内所有人都将无法再访问。',
+      deleteAction: '确认删除'
+    },
+    messages: {
+      loadFailed: '加载共享列表失败',
+      uploadSuccess: '上传成功',
+      textSuccess: '文本已发布',
+      linkCopied: '分享链接已复制',
+      textCopied: '文本已复制到剪贴板',
+      deleteSuccess: '删除成功',
+      deleteFailed: '删除失败'
+    }
+  },
+
+  // 导航与页面标题
   nav: {
     sendFile: '发送文件',
     retrieveFile: '取件',

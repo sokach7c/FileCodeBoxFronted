@@ -7,6 +7,7 @@ export type PublicConfig = SystemConfig & {
   expire_style: string[]
   code_generate_type?: 'number' | 'secret'
   open_upload: number
+  lan_share_mode: number
   max_save_seconds: number
   enable_chunk: number
   notify_title?: string
@@ -30,6 +31,7 @@ export const DEFAULT_PUBLIC_CONFIG: PublicConfig = {
   expire_style: ['day'],
   code_generate_type: 'secret',
   open_upload: 1,
+  lan_share_mode: 0,
   max_save_seconds: 0,
   enable_chunk: 0,
   show_admin_addr: 0
@@ -49,6 +51,7 @@ export const DEFAULT_CONFIG_STATE: ConfigState = {
   notify_title: '',
   notify_content: '',
   open_upload: DEFAULT_PUBLIC_CONFIG.open_upload,
+  lan_share_mode: DEFAULT_PUBLIC_CONFIG.lan_share_mode,
   upload_size: DEFAULT_PUBLIC_CONFIG.upload_size,
   allowed_file_types: DEFAULT_PUBLIC_CONFIG.allowed_file_types,
   storage_path: '',
@@ -91,8 +94,9 @@ function normalizeFileTypes(value: unknown): string[] {
   return normalized.length > 0 ? normalized : ['*']
 }
 
-function normalizeAdminAddress(value: number | string | undefined): number | undefined {
+function normalizeBinaryFlag(value: number | string | boolean | undefined): number | undefined {
   if (value === undefined) return undefined
+  if (typeof value === 'boolean') return value ? 1 : 0
   return Number(value) === 1 ? 1 : 0
 }
 
@@ -120,12 +124,15 @@ export function toPublicConfig(
     expire_style: config.expire_style,
     code_generate_type: config.code_generate_type,
     open_upload: config.open_upload,
+    ...(config.lan_share_mode !== undefined
+      ? { lan_share_mode: normalizeBinaryFlag(config.lan_share_mode) }
+      : {}),
     max_save_seconds: config.max_save_seconds,
     enable_chunk: config.enable_chunk,
     notify_title: config.notify_title,
     notify_content: config.notify_content,
     page_explain: config.page_explain,
-    show_admin_addr: normalizeAdminAddress(config.show_admin_addr ?? config.show_admin_address),
+    show_admin_addr: normalizeBinaryFlag(config.show_admin_addr ?? config.show_admin_address),
     themes_select: config.themes_select,
     background: config.background,
     opacity: config.opacity

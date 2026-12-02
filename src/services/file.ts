@@ -24,6 +24,8 @@ import type {
   FileInfo,
   FileListResponse,
   FileUploadResponse,
+  LanShareListParams,
+  LanShareListResponse,
   LocalShareListResponse,
   LocalShareResult,
   ShareMetadataResponse,
@@ -124,6 +126,12 @@ export class FileService {
 
   static async inspectFile(code: string): Promise<ApiResponse<ShareMetadataResponse>> {
     return api.post('/share/metadata/', { code })
+  }
+
+  static async getLanShareItems(
+    params: LanShareListParams
+  ): Promise<ApiResponse<LanShareListResponse>> {
+    return api.get('/share/lan/items', { params })
   }
 
   static async getFile(code: string): Promise<ApiResponse<FileInfo>> {

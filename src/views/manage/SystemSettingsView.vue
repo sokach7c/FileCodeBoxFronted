@@ -170,6 +170,19 @@ onMounted(() => {
               :disabled-text="t('common.disabled')"
               @toggle="toggleConfigFlag('show_admin_addr')"
             />
+
+            <div>
+              <SettingSwitch
+                :label="t('admin.settings.lanShareMode')"
+                :model-value="config.lan_share_mode"
+                :enabled-text="t('common.enabled')"
+                :disabled-text="t('common.disabled')"
+                @toggle="toggleConfigFlag('lan_share_mode')"
+              />
+              <p class="mt-2 text-xs" :class="[isDarkMode ? 'text-zinc-400' : 'text-zinc-500']">
+                {{ t('admin.settings.lanShareModeHelp') }}
+              </p>
+            </div>
           </div>
 
           <div class="space-y-2">

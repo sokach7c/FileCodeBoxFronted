@@ -482,3 +482,40 @@ export interface LocalShareResult {
   path?: string
   id?: number
 }
+
+export type LanShareTab = 'file' | 'text'
+
+export interface LanShareItem {
+  id: number
+  code: string
+  name: string
+  prefix: string
+  suffix: string
+  size: number
+  type: 'file' | 'text'
+  is_text: boolean
+  text_preview: string | null
+  text_length: number
+  text_truncated: boolean
+  created_at: string | null
+  expired_at: string | null
+  expired_count: number
+  used_count: number
+  remaining_downloads: number | null
+}
+
+export interface LanShareListParams {
+  type: LanShareTab
+  page: number
+  size: number
+  keyword?: string
+}
+
+export interface LanShareListResponse {
+  page: number
+  size: number
+  total: number
+  file_count: number
+  text_count: number
+  items: LanShareItem[]
+}
